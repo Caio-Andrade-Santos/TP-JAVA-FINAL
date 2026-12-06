@@ -123,7 +123,32 @@ public class TelaAluno extends JFrame {
             }
 
         });
+        
+        btnApresentaDados.addActionListener(e -> {
+            String nome = txtnome.getText().trim();
+            String objetivo = txtobjetivo.getText().trim();
+            try {
+                int idade = Integer.parseInt(txtidade.getText().trim());
+                float peso = Float.parseFloat(txtpeso.getText().trim());
+                float altura = Float.parseFloat(txtaltura.getText().trim());
 
+                Aluno aluno = new Aluno(nome, idade, peso, altura, objetivo);
+                String json = aluno.toJson();
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        json,
+                        "Dados em JSON",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(this, "Digite apenas números.");
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage());
+            }
+        });
+        
         btnSair.addActionListener(e -> {
             dispose();
         });
